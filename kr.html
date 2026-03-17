@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Путешествия</title>
+
+<style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(211, 211, 211, 0.95);
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2c5e2e;
+            align-self: center;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: #2c5e2e;
+            color: white;
+        }
+
+        .welcome-block {
+            position: relative;
+            height: 600px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .welcome-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            padding: 40px;
+            animation: fadeIn 1.5s ease;
+        }
+
+
+        .welcome-content h1 {
+            font-size: 56px;
+            margin: 0 0 20px 0;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+        }
+        .welcome-content h2 {
+            font-size: 36px;
+            margin: 0 0 10px 0;
+            color:#2c5e2e;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+        }
+
+
+        .welcome-content p {
+            font-size: 28px;
+            margin: 0 0 30px 0;
+            font-weight: 300;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            line-height: 1.4;
+        }
+
+        .welcome-button {
+            padding: 15px 40px;
+            background: #4CAF50;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: 0.3s;
+            border: 2px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .welcome-button:hover {
+            background: #55da59;
+            border-color: white;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+
+        .aboutus-block {
+            width: 100%; 
+            min-height: 200px; 
+            border: 1px solid #cccccc; 
+            margin: 20px 0; 
+            padding: 20px; 
+            box-sizing: border-box; 
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+                .news-block {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+                .feedback-block {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+                .contacts-block {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+                .registration-block {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+                .delivery-block {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            color: #2c5e2e;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .aboutus-background {
+        background: rgba(211, 211, 211, 0.95);
+        }
+        .aboutus-element{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .aboutus-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .aboutus-card {
+            position: relative;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .aboutus-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .aboutus-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+
+        .aboutus-card:hover .aboutus-image {
+            transform: scale(1.1);
+        }
+
+
+        .aboutus-content {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            color: white;
+        }
+
+        .aboutus-content h3 {
+            margin: 0 0 10px 0;
+            font-size: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .aboutus-button {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(52, 152, 219, 0.9);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 2px;
+            transition: all 0.3s;
+            opacity: 0.8;
+        }
+
+        .aboutus-card:hover .aboutus-button {
+            background: #2980b9;
+            opacity: 1;
+        }
+    </style>
+
+</head>
+<body>
+    <nav class="container">
+        <h1>название компании</h1>
+        <a href="#welcome">добро пожаловать</a>
+        <a href="#aboutus">о компании</a>
+        <a href="#news">новости</a>
+        <a href="#feedback">отзывы о нас</a>
+        <a href="#contacts">контакты</a>
+        <a href="#registration">регистрация</a>
+        <a href="#delivery">доставка</a>
+    </nav>
+    <div>
+        <section id="welcome" class="welcome-block">
+
+        <img class="welcome-background" 
+             src="https://cdn.lemanapro.ru/lmru/image/upload/fudzi/elbrus/gallery_project/Landshaftniy-dizain-s-gabionami.jpg/Landshaftniy-dizain-s-gabionami.jpg?format=webp&quality=85&rmode=max" >  
+        <div class="welcome-content">
+            <h2>Ландшафтный дизайн</h2>
+            <h1>Добро пожаловать!</h1>
+            <p>Благоустройство и изменение участка</p>
+            <a href="#aboutus" class="welcome-button">Узнать больше</a>
+        </div>
+    </section>
+        <section id="aboutus" class="aboutus-block">
+            <h2>Наши услуги</h2>
+            
+            <div class="aboutus-container">
+                <div class="aboutus-card">
+                    <div class="aboutus-image" style="background-image: url('https://cdn.lemanapro.ru/lmru/image/upload/fudzi/elbrus/gallery_project/Dekorativniy-prud-na-dache.jpg/Dekorativniy-prud-na-dache.jpg?format=webp&quality=85&rmode=max');"></div>
+                    <div class="aboutus-content">
+                        <h3>1</h3>
+                    </div>
+                    <span class="aboutus-button">Подробнее</span>
+                </div>
+
+                <div class="aboutus-card">
+                    <div class="aboutus-image" style="background-image: url('https://cdn.lemanapro.ru/lmru/image/upload/fudzi/elbrus/gallery_project/spireya-i-barbaris-pod-oknom.jpg/spireya-i-barbaris-pod-oknom.jpg?format=webp&quality=85&rmode=max');"></div>
+
+                    <div class="aboutus-content">
+                        <h3>2</h3>
+                    </div>
+                    <span class="aboutus-button">Подробнее</span>
+                </div>
+
+
+                <div class="aboutus-card">
+                    <div class="aboutus-image" style="background-image: url('https://cdn.lemanapro.ru/lmru/image/upload/fudzi/elbrus/gallery_project/klumba-iz-hvoynikov-u-sadovoy-dorozhki.jpg/klumba-iz-hvoynikov-u-sadovoy-dorozhki.jpg?format=webp&quality=85&rmode=max');"></div>
+
+                    <div class="aboutus-content">
+                        <h3>3</h3>
+                    </div>
+                    <span class="aboutus-button">Подробнее</span>
+                </div>
+
+
+                <div class="aboutus-card">
+                    <div class="aboutus-image" style="background-image: url('https://cdn.lemanapro.ru/lmru/image/upload/fudzi/elbrus/gallery_project/zelenaya-izgorod.jpg/zelenaya-izgorod.jpg?format=webp&quality=85&rmode=max');"></div>
+                    <div class="aboutus-content">
+                        <h3>4</h3>
+                    </div>
+                    <span class="aboutus-button">Подробнее</span>
+                </div>
+            </div>
+
+        </section>
+        <section id="news" class="news-block">
+            <h1>новости</h1>
+        </section>
+        <section id="feedback" class="feedback-block">
+            <h1>отзывы о нас</h1>
+        </section>
+        <section id="contacts" class="contacts-block">
+            <h1>контакты</h1>
+        </section>
+        <section id="registration" class="registration-block">
+            <h1>регистрация</h1>
+        </section>
+        <section id="delivery" class="delivery-block">
+            <h1>доставка</h1>
+        </section>
+    </div>
+</body>
