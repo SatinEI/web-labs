@@ -12,22 +12,32 @@
             padding: 10px; 
             box-sizing: border-box; 
         }
+        #header {
+              box-shadow: 0 0 10px 5px #aaa;
+        }
+        #nav {
+              display: flex;
+              align-items: center;
+              margin: 0px 0px 0px 500px;
+              gap: 15px;
+        }
     </style>
 </head>
 <body>
-    <header>
+    <header id="header">
         <h1>Путешествия</h1>
+        <nav id="nav">
+            <a href="#country">Название страны</a>
+            <a href="#map">Карта регионов</a>
+            <a href="#description">Описание</a>
+            <a href="#weather">Погода</a>
+            <a href="#about">О нас / О стране</a>
+            <a href="#feedback">Форма обратной связи</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
     </header>
-    <nav>
-        <a href="#country">Название страны</a>
-        <a href="#map">Карта регионов</a>
-        <a href="#description">Описание</a>
-        <a href="#weather">Погода</a>
-        <a href="#about">О нас / О стране</a>
-        <a href="#feedback">Форма обратной связи</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contacts">Контакты</a>
-    </nav>
+
 
     <div class="container">
         <section id="country" class="block">

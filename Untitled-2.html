@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Путешествия</title>
+    <style>
+/* Стили для блока общий */
+.block { 
+            width: 100%; 
+            min-height: 600px; 
+            border: 1px solid #ccc;  
+            padding: 10px; 
+            box-sizing: border-box; 
+            margin-bottom: 20px;
+        }
+/* Стили для заголовка */
+#header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px; 
+    padding: 10px 20px;
+    box-shadow: 0 0 10px 5px #aaa;
+    background-color: white;
+}
+
+#header h1 {
+    margin-left: 150px;
+    padding: 0;
+    font-size: 28px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+.black {
+    color: black;
+}
+
+.red {
+    color: #e74c3c;
+}
+#nav {
+    display: flex;
+    align-items: center,right;
+    margin-left: 200px;
+    gap: 15px;
+    padding: 0;
+}
+
+#nav a {
+    text-decoration: none;
+    color: black;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 500;
+}
+
+#nav a:hover {
+    background-color: whitesmoke;
+}
+/* Стили для блока главной*/
+.country_block {
+    background-image: url('https://i.pinimg.com/736x/3f/83/94/3f8394f0c923286cddec170219ef5de6.jpg');
+    background-size: cover;
+    position: relative;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+.country_block::before {
+    content: '';
+    position: absolute;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 1; /* Поверх фона, но под текстом */
+    width: 100%;
+    height: 100%;
+}
+.country_block > * {
+    position: relative;
+    z-index: 2; /* Чтобы текст и кнопка были над слоем */
+}
+.country_block h1 {
+    align-self: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 60pt;
+    color: white;
+    font-weight: 1000;
+}
+.country_block h2 {
+    align-self: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 20pt;
+    color: white;
+    font-weight: 400;
+}
+.country_block button {
+    background-color:#ff6d6d;
+    color:white;
+    border-radius: 20px;
+    border-color: transparent;
+    width: 150px;
+    height: 40px;
+}
+.country_block button:hover {
+    background-color:#ff5f5f;
+}
+/* Стили для блока "О нас" */
+.map_block {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: white;
+    padding: 10px;
+    box-sizing: border-box;
+    gap: 20px;  
+}
+.map_block_two
+{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    gap: 20px;  
+}
+.map_block .image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map_block img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+}
+
+.map_block h1 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 60pt;
+    color: black;
+    font-weight:bold;
+    margin: 0 0 10px 0;
+}
+
+.map_block h2 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 20pt;
+    color: #000000;
+    font-weight: 400;
+    margin: 0 0 20px 0;
+}
+
+.map_block p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+    margin: 0 0 15px 0;
+    display: flex;
+
+}
+
+.map_block button {
+    background-color: #ff6d6d;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+}
+
+.map_block button:hover {
+    background-color: #ff5252;
+}
+.map_block .content {
+    flex: 1;
+    max-width: 600px;
+}
+/* Стили для блока описания*/
+.description_block {
+    display: flex;
+    flex-direction:column;
+    align-items: center;
+    background-color: rgb(247, 247, 247);
+    padding: 10px;
+    box-sizing: border-box;
+    gap: 20px;
+      
+}
+.description_block h1 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 60pt;
+    color: black;
+    font-weight:bold;
+    margin: 0 0 10px 0;
+}
+.description_block .desc_img {
+    width: 400px;
+    height: 200px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+}
+.carousel {
+    position: relative;
+    width: 80%;
+    max-width: 800px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-slide {
+    display: flex;
+    transition: transform 0.5s ease;
+    height: 400px;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex: none;
+}
+
+/* Кнопки "вперёд/назад" */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: none;
+    font-size: 24px;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 3;
+    border-radius: 50%;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.carousel-btn:hover {
+    opacity: 1;
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+/* Индикаторы (точки) */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: #bbb;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: #ff6d6d;
+}
+/* Контейнер карточек */
+.weather_block {
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+.weather_block h1 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 280px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-text {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+    padding: 15px;
+}
+/* Секция "Популярные туры" */
+.about_block {
+    text-align: center;
+    background-color: #f7f7f7;
+}
+
+.about_block h1 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* Контейнер карточек */
+.about_block .cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.tour-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 280px;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.tour-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Изображение в карточке */
+.tour-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Название тура */
+.tour-card h3 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 18px;
+    color: #333;
+    margin: 0 0 10px 0;
+}
+
+/* Цена */
+.tour-card p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #e74c3c;
+    margin: 0 0 15px 0;
+}
+
+/* Кнопка "Купить" */
+.buy-btn {
+    background-color: #ff6d6d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+.buy-btn:hover {
+    background-color: #ff5252;
+}
+/* Секция отзывов */
+.feedback_block {
+    text-align: center;
+    background-color: #f9f9f9;
+}
+
+.feedback_block h1 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* Контейнер отзывов */
+.reviews-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+/* Карточка отзыва */
+.review-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 350px;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Заголовок отзыва (фото + имя) */
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* Фото клиента — круглое */
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff6d6d;
+}
+
+/* Информация о клиенте */
+.client-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.client-name {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.destination {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+    color: #777;
+    margin: 5px 0 0 0;
+}
+
+/* Текст отзыва */
+.review-text {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555;
+    text-align: left;
+}
+
+/* Секция "Наши моменты" */
+.moments_block {
+    text-align: center;
+    background-color: white;
+    padding-bottom: 40px;
+}
+
+.moments_block h1 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* Сетка из фото */
+.moments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    padding: 0 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.moments-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.moments-grid img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+/* Секция контактов */
+.contacts_block {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    gap: 40px;
+    text-align: left;
+}
+
+/* Левая часть — текст */
+.contact-info {
+    flex: 1;
+    max-width: 500px;
+}
+
+.contact-info h1 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    color: #555;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+/* Правая часть — карта */
+.map-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Футер сайта */
+.footer {
+    background-color: #333; /* Тёмно-серый */
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+    margin-top: 40px;
+}
+
+.footer p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+    </style>
+</head>
+<body>
+    
+    <header id="header">
+        <h1><span class="black">Travel</span><span class="red"> World</span></h1>
+        <nav id="nav">
+            <a href="#country">Название страны</a>
+            <a href="#map">Карта регионов</a>
+            <a href="#description">Описание</a>
+            <a href="#weather">Погода</a>
+            <a href="#about">О нас / О стране</a>
+            <a href="#feedback">Форма обратной связи</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+
+    <div class="container">
+        <section id="country" class="block country_block">
+            <h1>Откройте мир с TravelWorld</h1>
+            <h2>Путешествия, которые вы никогда не забудете</h2>
+            <button>Выбрать тур</button>
+        </section>
+
+<section id="map" class="block map_block_two">
+    <h1>О нашем агенстве</h1>
+    <div class="map_block">
+        <div class = "map_block_two content">
+            <h2>Мы создаем незабываемые впечатления</h2>
+            <p>TravelWorld — это команда профессиональных путешественников, которая уже более 15 лет помогает людям открывать для себя новые страны и культуры. Мы тщательно отбираем каждый тур и направление, чтобы обеспечить вам максимальный комфорт и безопасность.</p>
+            <p>Наша философия — индивидуальный подход к каждому клиенту. Мы не просто продаём туры — мы создаём уникальные маршруты под ваши интересы, бюджет и предпочтения.</p>
+            <button>Связаться с нами</button>
+        </div>
+        <div class="image">
+            <img src="https://avatars.mds.yandex.net/i?id=097bb51b8e350f73d0315430b6479b798a8d86fd-5878909-images-thumbs&n=13" alt="Команда TravelWorld">
+        </div>
+    </div>
+</section>
+
+<section id="description" class="block description_block">
+    <h1>Описание</h1>
+
+    <!-- Контейнер карусели -->
+    <div class="carousel">
+        <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=800&h=500&fit=crop" alt="Пляж">
+        </div>
+
+        <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+
+    <!-- Индикаторы (точки) -->
+    <div class="carousel-dots" id="dots"></div>
+</section>
+
+<section id="weather" class="block weather_block">
+    <h1>Популярные направления</h1>
+
+    <div class="cards-container">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1584267385494-9fd5d099b555?w=500&h=300&fit=crop" alt="Будапешт, Венгрия">
+            <div class="card-text">Будапешт, Венгрия</div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&h=300&fit=crop" alt="Париж, Франция">
+            <div class="card-text">Париж, Франция</div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=500&h=300&fit=crop" alt="Нью-Йорк, США">
+            <div class="card-text">Нью-Йорк, США</div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="block about_block">
+    <h1>Популярные туры</h1>
+
+    <div class="cards-container">
+        <div class="tour-card">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&h=300&fit=crop" alt="Париж, Франция"> 
+            <h3>Гранд тур по Европе</h3>
+            <p>$2500</p>
+            <button class="buy-btn">Купить</button>
+        </div>
+
+        <div class="tour-card">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&h=300&fit=crop" alt="Париж, Франция"> 
+            <h3>Рио-де-Жанейро, Бразилия</h3>
+            <p>$3200</p>
+            <button class="buy-btn">Купить</button>
+        </div>
+
+        <div class="tour-card">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&h=300&fit=crop" alt="Париж, Франция"> 
+            <h3>Япония: традиции и современность</h3>
+            <p>$2800</p>
+            <button class="buy-btn">Купить</button>
+        </div>
+    </div>
+</section>
+
+<section id="feedback" class="block feedback_block">
+    <h1>Отзывы наших клиентов</h1>
+
+    <div class="reviews-container">
+        <!-- Отзыв 1 -->
+        <div class="review-card">
+            <div class="review-header">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Анна Петрова" class="avatar">
+                <div class="client-info">
+                    <h4 class="client-name">Мария Ивановна</h4>
+                    <p class="destination">Тур по Италии, май 2025</p>
+                </div>
+            </div>
+            <p class="review-text">
+                Путешествие было просто невероятным! Организация на высшем уровне, всё чётко по расписанию, гиды — настоящие профессионалы. Обязательно вернёмся сюда снова!
+            </p>
+        </div>
+
+        <!-- Отзыв 2 -->
+        <div class="review-card">
+            <div class="review-header">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Дмитрий Сидоров" class="avatar">
+                <div class="client-info">
+                    <h4 class="client-name">Алексей Петров</h4>
+                    <p class="destination">Отдых на Мальдивах, январь 2025</p>
+                </div>
+            </div>
+            <p class="review-text">
+                Восторг! Увидели столько красивых мест, попробовали настоящую японскую кухню, посетили храмы и современные районы. TravelWorld — это качество и надёжность.
+            </p>
+        </div>
+
+        <!-- Отзыв 3 -->
+        <div class="review-card">
+            <div class="review-header">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Елена Козлова" class="avatar">
+                <div class="client-info">
+                    <h4 class="client-name">Елена Смринова</h4>
+                    <p class="destination">Экскурсионный тур по Японии, апрель 2025</p>
+                </div>
+            </div>
+            <p class="review-text">
+                Эмоции зашкаливают! Карнавал, пляжи, джунгли — всё было продумано до мелочей. Спасибо за незабываемый отдых!
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="faq" class="block moments_block">
+    <h1>Наши моменты</h1>
+
+    <div class="moments-grid">
+        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=500&h=400&fit=crop" alt="Пляж">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500&h=400&fit=crop" alt="Горы">
+        <img src="https://images.unsplash.com/photo-1523530518877-69a3b7e028fb?w=500&h=400&fit=crop" alt="Европа">
+        <img src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=500&h=400&fit=crop" alt="Рио">
+        <img src="https://images.unsplash.com/photo-1528164344705-47bh7a183aac?w=500&h=400&fit=crop" alt="Япония">
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=500&h=400&fit=crop" alt="Нью-Йорк">
+        <img src="https://images.unsplash.com/photo-1518810160295-c7bea91b4657?w=500&h=400&fit=crop" alt="Город">
+        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=500&h=400&fit=crop" alt="Туристы">
+    </div>
+</section>
+
+<section id="contacts" class="block contacts_block">
+    <div class="contact-info">
+        <h1>Наши контакты</h1>
+        <p><strong>Адрес:</strong>г. Москва, ул. Тверская, 10, Офис 45</p>
+        <p><strong>Телефон:</strong> +7 (495) 123-45-67</p>
+        <p><strong>Email:</strong> info@travelworld.ru</p>
+        <p><strong>График работы:</strong> Пн–Пт: 10:00–20:00</p>
+    </div>
+
+</section>
+    </div>
+<footer class="footer">
+    <p>© TravelWorld. Все права защищены.</p>
+</footer>
+<script>
+    // Массив изображений
+    const images = [
+        'https://avatars.mds.yandex.net/get-altay/11047345/2a0000018d5b56eaee9e3f361b7ca0e0167c/orig',
+        'https://i.pinimg.com/474x/d5/44/87/d54487067ffa130bb7e55b23f64bbac9.jpg',
+        'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&h=500&fit=crop',
+        'https://images.unsplash.com/photo-1518810160295-c7bea91b4657?w=800&h=500&fit=crop'
+    ];
+
+    let currentIndex = 0;
+    const carouselSlide = document.querySelector('.carousel-slide');
+    const dotsContainer = document.getElementById('dots');
+
+    // Создаём точки индикаторов
+    images.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (index === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+    });
+
+    // Обновление слайда
+    function updateCarousel() {
+        carouselSlide.style.transform = `translateX(${-currentIndex * 100}%)`;
+
+        // Обновляем точки
+        document.querySelectorAll('.dot').forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentIndex);
+        });
+    }
+
+    // Перемещение
+    function moveSlide(direction) {
+        currentIndex += direction;
+        if (currentIndex < 0) currentIndex = images.length - 1;
+        if (currentIndex >= images.length) currentIndex = 0;
+        updateCarousel();
+    }
+
+    // Переход по точкам
+    function goToSlide(index) {
+        currentIndex = index;
+        updateCarousel();
+    }
+</script>
+</body>
+</html>
